@@ -13,6 +13,16 @@ main { display: flex; gap: 18px; padding: 18px; justify-content: center; align-i
   background: #0b1220b3; border: 1px solid #ffffff2a; color: #fff; backdrop-filter: blur(6px);
 }
 .hidden { display: none !important; }
+/* nút Menu: giữa cạnh trên khung game (chỉ có bầu trời), không che đường chạy của khủng long */
+#btn-menu { left: 50%; bottom: auto; top: 12px; transform: translateX(-50%); }
+#btn-menu:hover { transform: translateX(-50%) translateY(-1px); }
+#btn-menu:active { transform: translateX(-50%) translateY(1px); }
+/* màn hình dọc trên điện thoại: khung game rất thấp, đưa nút ra ngoài, nằm dưới khung */
+@media (max-width: 600px) {
+  main { padding: 10px; gap: 12px; }
+  #btn-menu, #btn-menu:hover, #btn-menu:active { position: static; transform: none; display: block; margin: 8px 0 0 auto; font-size: 14px; }
+  #game { border-radius: 12px; }
+}
 button {
   font: inherit; font-size: 16px; font-weight: 600; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line);
   background: #222d44; color: var(--text); cursor: pointer; transition: transform .12s, background .2s, border-color .2s, box-shadow .2s;
