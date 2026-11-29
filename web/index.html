@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khủng long chạy bộ – điều khiển bằng khuôn mặt</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="game"></canvas>
+    <button id="btn-menu" class="chip hidden" title="Về menu (Esc)">☰ Menu</button>
+  </div>
+
+  <aside>
+    <div class="cam">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="noface" class="noface hidden">Không thấy mặt</div>
+      <div id="camoff" class="camoff">📷 Camera chưa bật</div>
+    </div>
+    <div class="meter">
+      <div class="label"><span>😮 Há miệng</span><span id="jaw-val">–</span></div>
+      <div class="bar"><div id="jaw-bar"></div><div id="jaw-th" class="th"></div></div>
+    </div>
+    <div class="meter">
+      <div class="label"><span>⬇️ Cúi đầu</span><span id="pitch-val">–</span></div>
+      <div class="bar"><div id="pitch-bar"></div><div id="pitch-th" class="th"></div></div>
+    </div>
+    <label class="slider">Ngưỡng há miệng <span id="th-val">0.40</span>
+      <input id="th" type="range" min="0.15" max="0.8" step="0.01" value="0.40">
+    </label>
+    <label class="slider">Độ nhạy cúi đầu <span id="dk-val">0.055</span>
+      <input id="dk" type="range" min="0.02" max="0.12" step="0.005" value="0.055">
+    </label>
+    <button id="btn-calib">🎯 Hiệu chỉnh lại (C)</button>
+    <p id="ai-info" class="small"></p>
+  </aside>
+</main>
+
+<div id="menu" class="menu">
+  <div class="menu-card">
+    <div class="menu-head">
+      <h1>🦖 Khủng long chạy bộ</h1>
+      <p>Há miệng để nhảy · Cúi đầu để cúi người · AI chạy ngay trong trình duyệt</p>
+    </div>
+    <section>
+      <h3>Nhân vật</h3>
+      <div id="skins" class="grid skins"></div>
+    </section>
+    <section>
+      <h3>Màn chơi</h3>
+      <div id="stages" class="grid stages"></div>
+    </section>
+    <section>
+      <h3>Độ khó</h3>
+      <div id="levels" class="grid levels"></div>
+    </section>
+    <div class="actions">
+      <button id="btn-cam" class="big primary">📷 Chơi bằng khuôn mặt</button>
+      <button id="btn-kb" class="big">⌨️ Chơi bằng bàn phím</button>
+    </div>
+    <p id="status" class="status"></p>
+    <p class="keys"><kbd>Space</kbd>/<kbd>↑</kbd> nhảy · <kbd>↓</kbd> cúi · <kbd>P</kbd> tạm dừng · <kbd>Esc</kbd> menu · <kbd>C</kbd> hiệu chỉnh mặt</p>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+settings.json
+highscore.txt
+.venv/
+.playwright-mcp/
