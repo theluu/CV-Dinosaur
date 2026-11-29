@@ -1,73 +1,155 @@
-# Khủng long chạy bộ – điều khiển bằng khuôn mặt
+# 🦖 Khủng long chạy bộ: điều khiển bằng khuôn mặt
 
-Game chạy vô tận có hai bản: **web** (chạy trên trình duyệt) và **Python** (cửa sổ riêng), giống nhau về giao diện. Điều khiển bằng webcam qua
-[MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker).
+Game chạy vô tận, điều khiển hoàn toàn bằng **khuôn mặt** qua webcam: **há miệng để nhảy, cúi đầu để cúi người**.
+AI nhận diện khuôn mặt là [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) của Google, chạy ngay trên máy của bạn.
 
-| Khuôn mặt | Tác dụng |
-|---|---|
-| **Há miệng** | Nhảy. Mỗi lần há là một lần nhảy, giữ miệng mở thì nhảy cao hơn |
-| **Cúi đầu** | Cúi người để luồn dưới chim bay ngang (khi đang trên không thì rơi nhanh xuống) |
-| Há miệng ở màn hình chờ / game over | Bắt đầu / chơi lại |
+Có hai bản với giao diện giống nhau:
+- **Bản web**: chạy trên trình duyệt, không cần cài gì.
+- **Bản Python**: mở cửa sổ riêng, dùng pygame và pycairo.
 
-Phím: `SPACE`/`↑` nhảy · `↓` cúi · `C` hiệu chỉnh lại tư thế đầu · `[` `]` giảm/tăng ngưỡng há miệng · `P` tạm dừng · `ESC`/`Q` thoát.
+### 👉 [Chơi ngay trên trình duyệt](https://theluu.github.io/CV-Dinosaur/)
 
-## Bản web (chạy trên trình duyệt)
+![Gameplay](docs/screenshots/gameplay.gif)
 
-Chơi ngay: **https://theluu.github.io/CV-Dinosaur/** (tự cập nhật mỗi khi đẩy thay đổi trong `web/` lên nhánh `main`).
+---
 
-Hoặc chạy trên máy:
+## Ảnh chụp màn hình
+
+**Menu: chọn nhân vật, màn chơi, độ khó**
+
+![Menu](docs/screenshots/web-menu.png)
+
+| | |
+|:---:|:---:|
+| ![Đồng cỏ](docs/screenshots/web-meadow.png) **🌿 Đồng cỏ** | ![Sa mạc](docs/screenshots/web-desert.png) **🌵 Sa mạc** |
+| ![Rừng rậm](docs/screenshots/web-jungle.png) **🌴 Rừng rậm** | ![Núi tuyết](docs/screenshots/web-snow.png) **❄️ Núi tuyết** |
+| ![Núi lửa](docs/screenshots/web-volcano.png) **🌋 Núi lửa** | ![Đêm sao](docs/screenshots/web-night.png) **🌙 Đêm sao** |
+
+**Bản Python** (bên phải là hình camera, thanh đo há miệng và cúi đầu, thanh trượt chỉnh ngưỡng):
+
+![Python – menu](docs/screenshots/python-menu.png)
+![Python – trong game](docs/screenshots/python-desert.png)
+
+---
+
+## Tính năng
+
+- **Điều khiển bằng khuôn mặt**
+  - Há miệng để nhảy, mỗi lần há là một lần nhảy. Giữ miệng mở thì nhảy cao hơn.
+  - Cúi đầu để cúi người, luồn dưới thằn lằn bay.
+  - Khủng long trong game há miệng theo đúng độ mở miệng của bạn.
+- **Tự hiệu chỉnh**: lúc bắt đầu, game đo miệng lúc nghỉ và tư thế đầu của bạn để đặt ngưỡng phù hợp.
+- **7 nhân vật**: Rex, Blaze (kính râm), Frost (khăn quàng), Ninja (băng đô), Goldie (vương miện), Rosie (nơ), Bob (mũ lưỡi trai).
+- **6 màn chơi**: Đồng cỏ, Sa mạc, Rừng rậm, Núi tuyết, Núi lửa, Đêm sao. Thêm chế độ **Hành trình** đổi màn mỗi 800 điểm.
+- **4 độ khó**: Dễ, Thường, Khó, Siêu khó. Kỷ lục lưu riêng cho từng độ khó.
+- **Đồ họa**:
+  - Nền nhiều lớp trôi với tốc độ khác nhau để tạo chiều sâu.
+  - Chướng ngại vật riêng theo màn: xương rồng, đá, gốc cây, khúc gỗ, gai băng, đá dung nham.
+  - Hiệu ứng riêng theo màn: tuyết rơi, lá bay, đom đóm, tàn lửa, bụi cát.
+  - Màn hình rung khi va chạm, hai màn hòa dần vào nhau khi đổi màn, có âm thanh.
+- **Vẫn chơi được bằng bàn phím** nếu không có camera.
+
+## Cách chơi
+
+| Khuôn mặt | Bàn phím | Tác dụng |
+|---|---|---|
+| Há miệng | `Space` / `↑` | Nhảy (giữ để nhảy cao hơn) |
+| Cúi đầu | `↓` | Cúi người; đang trên không thì rơi nhanh xuống |
+| Há miệng ở màn chờ hoặc khi thua | `Space` | Bắt đầu / chơi lại |
+| | `P` · `Esc` · `C` | Tạm dừng · về menu · hiệu chỉnh lại mặt |
+
+Nếu khó nhảy, hãy kéo thanh **Ngưỡng há miệng** xuống. Nếu khủng long tự nhảy khi bạn đang nói, hãy kéo lên.
+
+---
+
+## Cách hoạt động
+
+```mermaid
+flowchart LR
+    A[Webcam] --> B[Thu nhỏ ảnh<br/>320×240]
+    B --> C[MediaPipe<br/>Face Landmarker]
+    C -->|478 điểm mốc| D[Tỉ lệ mũi–trán–cằm<br/>→ cúi đầu]
+    C -->|blendshape jawOpen<br/>+ độ mở môi| E[Há miệng<br/>ngưỡng kép chống rung]
+    D --> F[Game]
+    E --> F
+```
+
+- **Mô hình AI**: Face Landmarker là mạng nơ-ron học sâu đã huấn luyện sẵn (học có giám sát). Mô hình làm ba việc:
+  1. phát hiện khuôn mặt;
+  2. dự đoán 478 điểm mốc trên mặt;
+  3. chấm điểm 52 biểu cảm (*blendshapes*).
+- **Há miệng**: lấy giá trị lớn hơn giữa điểm `jawOpen` và độ mở môi (khoảng cách môi trên–dưới chia cho chiều cao mặt). Có hai ngưỡng: vượt ngưỡng trên thì tính là "mở", xuống dưới ngưỡng dưới mới tính là "đóng". Nhờ vậy rung nhẹ không làm khủng long nhảy liên tục.
+- **Cúi đầu**: tính tỉ lệ (mũi − trán) / (cằm − trán) từ các điểm mốc 10, 1, 152. Khi cúi đầu, tỉ lệ này tăng so với lúc hiệu chỉnh.
+- **Hiệu năng**:
+  - Bản web chạy mô hình trong *Web Worker* (ưu tiên GPU) để game không bị giật. Đo được khoảng 30 khung/s, trễ khoảng 20 ms.
+  - Bản Python chạy mô hình ở một luồng riêng.
+- **Riêng tư**: ảnh camera chỉ xử lý trên máy của bạn, không gửi đi đâu.
+
+---
+
+## Chạy bản web trên máy
 
 ```bash
 cd web
 python3 -m http.server 8020
 ```
 
-Mở http://localhost:8020 bằng Chrome, Edge hoặc Safari, chọn nhân vật, màn chơi, độ khó rồi bấm **Chơi bằng khuôn mặt** và cho phép camera.
-Trang phải được mở qua `localhost` (hoặc https); mở thẳng file `index.html` thì camera không chạy.
-Lần đầu cần có mạng để tải thư viện MediaPipe (`@mediapipe/tasks-vision`) từ CDN. Mô hình `face_landmarker.task` nằm sẵn trong `web/`.
-Mô hình chạy trong Web Worker (ưu tiên GPU, thêm `?ai=cpu` vào link để chạy bằng CPU). Ảnh camera được thu nhỏ còn 320×240 trước khi nhận diện cho nhanh.
+Mở http://localhost:8020 bằng Chrome, Edge hoặc Safari.
+- Trang phải mở qua `localhost` hoặc https. Mở thẳng file `index.html` thì camera không chạy.
+- Lần đầu cần có mạng để tải thư viện `@mediapipe/tasks-vision` từ CDN. Mô hình `face_landmarker.task` đã có sẵn trong `web/`.
+- Thêm `?ai=cpu` vào cuối link để chạy mô hình bằng CPU thay vì GPU.
 
-Menu cho chọn:
-- **Nhân vật**: Rex, Blaze, Frost, Ninja, Goldie, Rosie, Bob (màu, hoa văn, phụ kiện khác nhau)
-- **Màn chơi**: Đồng cỏ, Sa mạc, Rừng rậm, Núi tuyết, Núi lửa, Đêm sao, hoặc **Hành trình** (đổi màn mỗi 800 điểm)
-- **Độ khó**: Dễ, Thường, Khó, Siêu khó (kỷ lục lưu riêng từng độ khó)
+Trang GitHub Pages được đăng tự động từ thư mục `web/` (xem `.github/workflows/pages.yml`).
 
-Mã nguồn: `game.js` (vòng lặp, menu, HUD), `stages.js` (nền parallax, chướng ngại vật, hiệu ứng), `dino.js` (vẽ khủng long), `face.js` + `face-worker.js` (MediaPipe).
+## Chạy bản Python
 
-## Bản Python (cửa sổ riêng, giống bản web)
-
-Cùng menu nhân vật / màn chơi / độ khó, nền parallax, hiệu ứng và âm thanh như bản web.
-Vẽ bằng **pycairo** (gradient, đường cong, khử răng cưa), cửa sổ + bàn phím + chuột + âm thanh bằng **pygame**.
+Cần Python 3.9–3.12, vì MediaPipe chưa hỗ trợ bản mới hơn.
 
 ```bash
 conda create -n dino-face python=3.11 -y
 conda activate dino-face
-conda install -c conda-forge pycairo -y   # pycairo cài qua conda cho dễ (có sẵn thư viện cairo)
+conda install -c conda-forge pycairo -y   # cài qua conda cho dễ, có sẵn thư viện cairo
 pip install -r requirements.txt
-python dino_game.py              # webcam mặc định
-python dino_game.py --camera 1   # webcam khác
-python dino_game.py --scale 1.3  # phóng to cửa sổ
+
+python dino_game.py               # webcam mặc định
+python dino_game.py --camera 1    # chọn webcam khác
+python dino_game.py --scale 1.3   # phóng to cửa sổ
 ```
 
-Trên macOS cần cho phép **Terminal** (hoặc VS Code) truy cập Camera trong
-*System Settings → Privacy & Security → Camera*.
+Ở menu, bấm `F` để chơi bằng khuôn mặt, `K` để chơi bằng bàn phím, hoặc bấm chuột vào lựa chọn.
 
-| Thao tác | Tác dụng |
-|---|---|
-| Há miệng | Nhảy (mỗi lần há = 1 lần nhảy, giữ miệng mở thì nhảy cao hơn) |
-| Cúi đầu | Cúi người |
-| `Space` / `↑` · `↓` | Nhảy · cúi bằng bàn phím |
-| `F` / `K` (ở menu) | Chơi bằng khuôn mặt / bàn phím |
-| `P` · `Esc` · `C` · `Q` | Tạm dừng · về menu · hiệu chỉnh mặt · thoát |
-| `[` `]` hoặc kéo thanh trượt | Ngưỡng há miệng |
+Trên macOS cần cho **Terminal** (hoặc VS Code) quyền dùng camera: *System Settings → Privacy & Security → Camera*.
 
-Chọn lựa và kỷ lục (riêng từng độ khó) lưu trong `settings.json`.
+Lựa chọn và kỷ lục lưu trong `settings.json`.
 
-Mã nguồn:
-- `dino_game.py`: vòng lặp, menu, HUD, thanh bên, âm thanh
-- `stages.py`: 6 màn chơi, nền parallax, chướng ngại vật, hạt hiệu ứng
-- `dino.py`: vẽ khủng long và 7 bộ trang phục
-- `gfx.py`: các hàm vẽ cairo kiểu Canvas 2D
-- `face_control.py`: luồng đọc webcam và chạy `FaceLandmarker` (blendshape `jawOpen` + độ mở môi; cúi đầu theo điểm mốc 10, 1, 152)
+Kiểm tra nhanh không cần mở cửa sổ: `python dino_game.py --selftest thu_muc_anh`. Lệnh này cho bot tự chơi từng màn và lưu ảnh chụp vào thư mục đã cho.
 
-Kiểm tra nhanh không cần cửa sổ: `python dino_game.py --selftest thu_muc_anh` (bot tự chơi từng màn và lưu ảnh chụp).
+---
+
+## Cấu trúc thư mục
+
+```
+├── web/                    # bản trình duyệt
+│   ├── index.html, style.css
+│   ├── game.js             # vòng lặp game, menu, HUD, âm thanh
+│   ├── stages.js           # 6 màn chơi, nền parallax, chướng ngại vật, hiệu ứng
+│   ├── dino.js             # vẽ khủng long và 7 bộ trang phục
+│   ├── face.js             # điều khiển bằng mặt (há miệng, cúi đầu, hiệu chỉnh)
+│   ├── face-worker.js      # chạy MediaPipe trong Web Worker
+│   └── face_landmarker.task
+├── dino_game.py            # bản Python: vòng lặp, menu, HUD, thanh bên, âm thanh
+├── stages.py, dino.py      # màn chơi và nhân vật (cùng thiết kế với bản web)
+├── gfx.py                  # các hàm vẽ cairo kiểu Canvas 2D
+├── face_control.py         # luồng đọc webcam + MediaPipe
+├── face_landmarker.task    # mô hình cho bản Python
+└── docs/screenshots/       # ảnh trong README
+```
+
+## Công nghệ
+
+| | Bản web | Bản Python |
+|---|---|---|
+| AI | `@mediapipe/tasks-vision` (WebAssembly + WebGL) | `mediapipe` (Tasks API) |
+| Đồ họa | Canvas 2D | pycairo |
+| Cửa sổ, âm thanh | HTML, Web Audio | pygame |
+| Camera | `getUserMedia` | OpenCV |
