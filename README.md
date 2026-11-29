@@ -13,6 +13,10 @@ Phím: `SPACE`/`↑` nhảy · `↓` cúi · `C` hiệu chỉnh lại tư thế 
 
 ## Bản web (chạy trên trình duyệt)
 
+Chơi ngay: **https://theluu.github.io/CV-Dinosaur/** (tự cập nhật mỗi khi đẩy thay đổi trong `web/` lên nhánh `main`).
+
+Hoặc chạy trên máy:
+
 ```bash
 cd web
 python3 -m http.server 8020
