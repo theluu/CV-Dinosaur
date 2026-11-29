@@ -47,16 +47,16 @@ Có hai bản với giao diện giống nhau:
   - Chướng ngại vật riêng theo màn: xương rồng, đá, gốc cây, khúc gỗ, gai băng, đá dung nham.
   - Hiệu ứng riêng theo màn: tuyết rơi, lá bay, đom đóm, tàn lửa, bụi cát.
   - Màn hình rung khi va chạm, hai màn hòa dần vào nhau khi đổi màn, có âm thanh.
-- **Vẫn chơi được bằng bàn phím** nếu không có camera.
+- **Vẫn chơi được bằng bàn phím hoặc cảm ứng** nếu không có camera. Trên điện thoại: chạm để nhảy, vuốt xuống để cúi.
 
 ## Cách chơi
 
-| Khuôn mặt | Bàn phím | Tác dụng |
-|---|---|---|
-| Há miệng | `Space` / `↑` | Nhảy (giữ để nhảy cao hơn) |
-| Cúi đầu | `↓` | Cúi người; đang trên không thì rơi nhanh xuống |
-| Há miệng ở màn chờ hoặc khi thua | `Space` | Bắt đầu / chơi lại |
-| | `P` · `Esc` · `C` | Tạm dừng · về menu · hiệu chỉnh lại mặt |
+| Khuôn mặt | Điện thoại | Bàn phím | Tác dụng |
+|---|---|---|---|
+| Há miệng | Chạm màn hình | `Space` / `↑` | Nhảy (giữ để nhảy cao hơn) |
+| Cúi đầu | Vuốt xuống (giữ ngón tay để cúi tiếp) | `↓` | Cúi người; đang trên không thì rơi nhanh xuống |
+| Há miệng ở màn chờ hoặc khi thua | Chạm màn hình | `Space` | Bắt đầu / chơi lại |
+| | Nút **Menu** | `P` · `Esc` · `C` | Tạm dừng · về menu · hiệu chỉnh lại mặt |
 
 Nếu khó nhảy, hãy kéo thanh **Ngưỡng há miệng** xuống. Nếu khủng long tự nhảy khi bạn đang nói, hãy kéo lên.
 

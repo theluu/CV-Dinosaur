@@ -91,8 +91,37 @@ addEventListener('keyup', (e) => {
   if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) keys.jumpHeld = false;
   if (['ArrowDown', 'KeyS'].includes(e.code)) keys.duck = false;
 });
-canvas.addEventListener('pointerdown', () => { if (S.mode !== 'menu') { keys.jumpPressed = true; keys.jumpHeld = true; } });
-addEventListener('pointerup', () => { keys.jumpHeld = false; });
+// Cảm ứng: chạm = nhảy, vuốt xuống = cúi (giữ ngón tay để cúi tiếp).
+// Chờ tối đa TAP_WAIT_MS để phân biệt chạm với vuốt, tránh việc vuốt xuống cũng làm khủng long bật lên.
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+const SWIPE_PX = 14, TAP_WAIT_MS = 70;
+const touch = { id: null, y0: 0, timer: 0, swiped: false, duck: false };
+function touchJump() {
+  clearTimeout(touch.timer); touch.timer = 0;
+  if (!touch.swiped) { keys.jumpPressed = true; keys.jumpHeld = true; }
+}
+canvas.addEventListener('pointerdown', (e) => {
+  if (S.mode === 'menu') return;
+  touch.id = e.pointerId; touch.y0 = e.clientY; touch.swiped = false;
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* không bắt được con trỏ cũng không sao */ }
+  if (e.pointerType === 'mouse') { touchJump(); return; }   // chuột: nhảy ngay
+  touch.timer = setTimeout(touchJump, TAP_WAIT_MS);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== touch.id || touch.swiped) return;
+  if (e.clientY - touch.y0 > SWIPE_PX) {
+    touch.swiped = true; touch.duck = true;
+    clearTimeout(touch.timer); touch.timer = 0;
+  }
+});
+const endTouch = (e) => {
+  if (e.pointerId !== touch.id) return;
+  if (touch.timer) touchJump();           // nhấc tay trước khi hết thời gian chờ: là một lần chạm
+  touch.id = null; touch.duck = false; keys.jumpHeld = false;
+};
+canvas.addEventListener('pointerup', endTouch);
+canvas.addEventListener('pointercancel', endTouch);
+window.__touch = touch;
 
 let prevMouth = false, lastMouthEdge = 0, pendingJump = false, pendingKey = false;
 function gatherInput() {
@@ -102,7 +131,7 @@ function gatherInput() {
   if (mouth && !prevMouth && now - lastMouthEdge > 300) { pendingJump = true; lastMouthEdge = now; }
   prevMouth = mouth;
   if (keys.jumpPressed) { pendingJump = true; pendingKey = true; keys.jumpPressed = false; }
-  return { holding: mouth || keys.jumpHeld, duck: (S.useFace && face.ducking) || keys.duck, mouth };
+  return { holding: mouth || keys.jumpHeld, duck: (S.useFace && face.ducking) || keys.duck || touch.duck, mouth };
 }
 function botInput() {
   let jump = false, duck = false;
@@ -334,10 +363,11 @@ function hud(c) {
 
   const since = S.time - S.since;
   if (S.mode === 'calib') panel(c, since, '🎯 Hiệu chỉnh', ['Nhìn thẳng vào camera và ngậm miệng…'], calib.t / 1.5, 'Space để bỏ qua');
-  else if (S.mode === 'ready') panel(c, since, 'Sẵn sàng!', [S.useFace ? 'Há miệng để nhảy · Cúi đầu để cúi' : 'Space / ↑ để nhảy · ↓ để cúi'],
-    null, S.useFace ? '😮 Há miệng (hoặc Space) để bắt đầu' : 'Bấm Space để bắt đầu', true);
+  else if (S.mode === 'ready') panel(c, since, 'Sẵn sàng!', [S.useFace ? 'Há miệng để nhảy · Cúi đầu để cúi'
+    : IS_TOUCH ? 'Chạm để nhảy · Vuốt xuống để cúi' : 'Space / ↑ để nhảy · ↓ để cúi'],
+    null, S.useFace ? '😮 Há miệng (hoặc chạm) để bắt đầu' : IS_TOUCH ? 'Chạm màn hình để bắt đầu' : 'Bấm Space để bắt đầu', true);
   else if (S.mode === 'over') panel(c, since, run.newBest ? '🏆 Kỷ lục mới!' : '💥 Ối, va rồi!', [`Điểm: ${score()}     Kỷ lục: ${run.hi}`],
-    null, (S.useFace ? 'Há miệng / Space: chơi lại' : 'Space: chơi lại') + ' · Esc: menu', run.overT > 0.7);
+    null, IS_TOUCH ? (S.useFace ? 'Há miệng hoặc chạm để chơi lại' : 'Chạm để chơi lại') : (S.useFace ? 'Há miệng / Space: chơi lại' : 'Space: chơi lại') + ' · Esc: menu', run.overT > 0.7);
   else if (S.paused) panel(c, since, '⏸ Tạm dừng', ['Bấm P để chơi tiếp'], null, 'Esc: về menu');
 }
 function panel(c, since, title, lines, progress, hint, pulse) {
